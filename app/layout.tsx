@@ -8,6 +8,7 @@ import { MetaPixel } from "@/components/meta-pixel"
 import { LanguageProvider } from "@/contexts/language-context"
 import { StructuredData } from "@/components/structured-data"
 import { AsistenteProvider, BurbujaFiny } from "@/components/landing/finy-chat"
+import { PostHogAnalytics } from "@/components/posthog"
 import { Suspense } from "react"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
@@ -89,6 +90,7 @@ export default function RootLayout({
               <BurbujaFiny />
             </AsistenteProvider>
             <Analytics />
+            <PostHogAnalytics />
             {/*
               MetaPixel usa useSearchParams(), que fuerza render en cliente de
               todo lo que esté dentro de su Suspense. Tiene que ir en su propio
