@@ -20,7 +20,7 @@ const organization = {
   url: SITE,
   logo: `${SITE}/images/fini-negro-logo.png`,
   description:
-    "Finy desarrolla una app de finanzas personales con IA que registra gastos por voz, foto de ticket o chat.",
+    "Finy desarrolla una app de finanzas personales con IA que cierra tu mes a partir de tus resúmenes bancarios y registra gastos por voz, foto de ticket o chat.",
   sameAs: ["https://instagram.com/finybot", APP_STORE, PLAY_STORE],
 }
 
@@ -47,17 +47,17 @@ const application = {
   inLanguage: ["es", "en"],
   publisher: { "@id": `${SITE}/#organization` },
   description:
-    "App de finanzas personales con IA: registrá gastos hablando, sacándole foto al ticket o escribiendo. Chat con IA sobre tus propios números, espacios compartidos para dividir gastos, 40+ monedas e integración con Mercado Pago en Latinoamérica.",
+    "App de finanzas personales con IA: subes tus resúmenes bancarios una vez por mes y Finy te cuenta cómo cerró el mes, con una sola tarea para el siguiente. También anota gastos por voz, foto del ticket o escribiendo. Copiloto con IA sobre tus propios números, espacios compartidos para dividir gastos, 40+ monedas e integración con Mercado Pago en Latinoamérica.",
   featureList: [
     "Registro de gastos por voz en lenguaje natural",
     "Escaneo de tickets con foto",
-    "Importación de resúmenes de tarjeta en PDF",
-    "Asistente de IA que responde con tu historial real",
+    "Lectura de resúmenes bancarios en PDF, con revisión antes de guardar",
+    "Copiloto con IA: análisis mensual con una sola tarea y seguimiento",
     "Espacios compartidos para dividir gastos (Finy Split)",
     "Soporte para más de 40 monedas",
     "Sincronización automática con Mercado Pago",
     "Carga manual sin conexión con sincronización posterior",
-    "Reportes y análisis mensual",
+    "Estadísticas con un veredicto del mes",
   ],
   countriesSupported: "AR, BR, MX, CO, CL, PE, UY, ES, US",
   offers: [
@@ -121,14 +121,18 @@ const application = {
 
 const FAQ_ITEMS: { q: string; a: string }[] = [
   /*
-   * El análisis mensual va primero a propósito. Es lo único que Finy hace y un
-   * chat de propósito general no puede hacer, así que es la respuesta que
-   * conviene que quede citada cuando alguien —una persona o un asistente—
-   * pregunta en qué se diferencia.
+   * El Copiloto va primero a propósito. Es lo único que Finy hace y un chat de
+   * propósito general no puede hacer, así que es la respuesta que conviene que
+   * quede citada cuando una persona o un asistente pregunta en qué se diferencia.
+   * La segunda pregunta deja dicho que no es asesoramiento de inversión (CNV).
    */
   {
-    q: "¿Qué es el análisis mensual de Finy?",
-    a: "El 1° de cada mes, Finy analiza el mes que cerraste y te dice qué pasó con tu dinero, por qué pasó y una sola cosa concreta para hacer el mes siguiente. Al mes siguiente el análisis abre diciéndote si la cumpliste, medido con tus propios movimientos. El primero es gratis y viene completo.",
+    q: "¿Qué hace el Copiloto de Finy?",
+    a: "El 1° de cada mes analiza el mes que cerraste: empieza por lo que salió bien, te cuenta lo que se movió y te propone una sola cosa para el mes siguiente. Al mes siguiente abre diciéndote cómo te fue, medido con tus propios movimientos y sin retarte. El primer análisis es gratis y viene completo.",
+  },
+  {
+    q: "¿El Copiloto de Finy me dice en qué invertir?",
+    a: "No. Te muestra tus números y cómo se mueven, pero no elige inversiones por ti: recomendar inversiones a una persona es una actividad regulada que Finy no presta. Es un análisis de tus movimientos, no asesoramiento financiero ni de inversión.",
   },
   {
     q: "¿En qué se diferencia de pegarle mis gastos a ChatGPT?",
@@ -140,11 +144,11 @@ const FAQ_ITEMS: { q: string; a: string }[] = [
   },
   {
     q: "¿Puedo conectar mi cuenta bancaria o tarjeta?",
-    a: "Sí, puedes conectar Mercado Pago para que tus pagos se importen automáticamente. Las integraciones con bancos directos están en desarrollo. Por ahora también puedes subir resúmenes en PDF y la IA extrae todos los movimientos sola.",
+    a: "Sí, puedes conectar Mercado Pago para que tus pagos se importen automáticamente. Las integraciones con bancos directos están en desarrollo. Por ahora también puedes subir tus resúmenes bancarios en PDF: Finy lee cada movimiento y tú revisas antes de guardar.",
   },
   {
     q: "¿Mis datos están seguros?",
-    a: "Toda la información viaja encriptada de punta a punta. No vendemos datos a terceros. Si algún día quieres borrar todo, lo haces desde la app con un toque.",
+    a: "Tu información viaja cifrada y no vendemos datos a terceros. Si algún día quieres borrar todo, lo haces desde la app.",
   },
   {
     q: "¿Qué pasa cuando se terminan los 14 días de PRO?",

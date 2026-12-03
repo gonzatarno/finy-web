@@ -7,17 +7,17 @@ import { ChatFiny } from "@/components/landing/finy-chat"
 
 const COPY = {
   es: {
-    eyebrow: "Cerebro IA en acción",
-    titleA: "Conversa con tu dinero.",
-    titleB: "Sin abrir Excel.",
-    sub: "Este es el asistente de Finy, el mismo que responde dentro de la app. Dile un gasto como se lo dirías a alguien y mira cómo lo carga.",
-    nota: "Nada de lo que escribas acá se guarda.",
+    eyebrow: "Pruébalo aquí",
+    titleA: "Dile un gasto.",
+    titleB: "Mira cómo lo anota.",
+    sub: "Es el mismo asistente que responde dentro de la app. Escríbele como se lo dirías a alguien.",
+    nota: "Nada de lo que escribas aquí se guarda.",
   },
   en: {
-    eyebrow: "AI Brain in action",
-    titleA: "Chat with your money.",
-    titleB: "Without opening Excel.",
-    sub: "This is Finy's assistant, the same one that answers inside the app. Tell it an expense the way you'd tell a friend and watch it log it.",
+    eyebrow: "Try it here",
+    titleA: "Tell it an expense.",
+    titleB: "Watch it log it.",
+    sub: "It's the same assistant that answers inside the app. Write to it the way you'd tell a friend.",
     nota: "Nothing you type here is saved.",
   },
 }

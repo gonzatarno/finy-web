@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import { ArrowRight } from "lucide-react"
 import { useT } from "@/hooks/use-t"
+import { Cuenta } from "./nativa"
 
 const COPY = {
   es: {
@@ -166,7 +167,9 @@ export function SplitsDiorama() {
                   <div className="flex-1 min-w-0">
                     <p className="text-[10px] font-bold tracking-wider uppercase text-black/70 leading-tight">{t.total}</p>
                     <p className="mt-0.5 text-[28px] sm:text-[30px] font-extrabold text-black leading-none tabular-nums">
-                      $20.650 <span className="text-[14px] font-semibold text-black/60 align-baseline">ARS</span>
+                      {/* Cuenta al aparecer, después de las dos tarjetas que la suman */}
+                      <Cuenta hasta={20650} duracion={1.8} formato={(n) => `$${Math.round(n).toLocaleString("es-AR")}`} />{" "}
+                      <span className="text-[14px] font-semibold text-black/60 align-baseline">ARS</span>
                     </p>
                   </div>
                   <button className="inline-flex items-center gap-1.5 rounded-full bg-black text-[#CEFD55] px-3.5 py-2 text-[12px] font-bold whitespace-nowrap shrink-0">

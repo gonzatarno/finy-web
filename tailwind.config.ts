@@ -79,12 +79,23 @@ const config: Config = {
         float: "float 3s ease-in-out infinite",
       },
       fontFamily: {
-        sans: ["Poppins", "sans-serif"],
-        poppins: ["Poppins", "sans-serif"],
+        // La de la app nativa (constants/theme.ts): Plus Jakarta Sans.
+        sans: ["var(--font-jakarta)", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    /*
+     * `sys-dark:` sigue al tema del teléfono o la compu, sin pasar por la clase
+     * `dark` de next-themes. Es a propósito: la portada se adapta al sistema,
+     * pero las guías, las comparativas y los textos legales siguen siempre
+     * claros, y prender la clase `dark` en <html> los cambiaba también.
+     */
+    ({ addVariant }: { addVariant: (name: string, def: string) => void }) => {
+      addVariant("sys-dark", "@media (prefers-color-scheme: dark)")
+    },
+  ],
 } satisfies Config
 
 export default config

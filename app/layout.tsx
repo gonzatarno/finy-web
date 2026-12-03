@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Plus_Jakarta_Sans } from "next/font/google"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Analytics } from "@/components/analytics"
@@ -11,16 +11,17 @@ import { AsistenteProvider, BurbujaFiny } from "@/components/landing/finy-chat"
 import { PostHogAnalytics } from "@/components/posthog"
 import { Suspense } from "react"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", weight: ["400", "500", "600", "700", "800"] })
 
 export const metadata: Metadata = {
-  title: "Finy — Anota tus gastos sin esfuerzo",
+  title: "Finy · Cierra tu mes sin anotar todos los días",
   description:
-    "Háblale, sácale foto al ticket o escríbele. Finy entiende y registra todo por ti. La app de finanzas personales con IA para Argentina y LatAm.",
+    "Subes tus resúmenes bancarios una vez por mes y Finy te cuenta cómo cerró, sin retarte, con una sola tarea para el mes que viene. La app de finanzas personales con IA para Argentina y Latinoamérica.",
   keywords: [
     "app finanzas personales",
     "control de gastos",
-    "asistente financiero IA",
+    "resumen bancario",
+    "copiloto financiero IA",
     "registro de gastos voz",
     "escanear tickets",
     "Mercado Pago",
@@ -44,20 +45,20 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Finy — Anota tus gastos sin esfuerzo",
+    title: "Finy · Cierra tu mes sin anotar todos los días",
     description:
-      "Háblale, sácale foto al ticket o escríbele. Finy entiende y registra todo por ti.",
+      "Subes tus resúmenes bancarios una vez por mes y Finy te cuenta cómo cerró.",
     url: "https://www.finyapp.io",
     siteName: "Finy",
     locale: "es_AR",
     type: "website",
-    images: [{ url: "/images/iphone-finy-chat-updated.png", alt: "Finy — asistente financiero con IA" }],
+    images: [{ url: "/images/og-cierre-es.png", width: 1200, height: 630, alt: "Finy: cierra tu mes sin anotar todos los días" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Finy — Anota tus gastos sin esfuerzo",
-    description: "La app de finanzas personales con IA.",
-    images: ["/images/iphone-finy-chat-updated.png"],
+    title: "Finy · Cierra tu mes sin anotar todos los días",
+    description: "Subes tus resúmenes bancarios una vez por mes y Finy te cuenta cómo cerró.",
+    images: ["/images/og-cierre-es.png"],
   },
   icons: {
     icon: [
@@ -75,7 +76,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="es" className={inter.variable}>
+    <html lang="es" className={jakarta.variable}>
       <body className="font-sans antialiased">
         <StructuredData />
         <LanguageProvider>
