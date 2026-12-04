@@ -13,6 +13,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { BorderBeam } from "border-beam"
 import { ThinkingOrb, type OrbState } from "thinking-orbs"
 import { VoiceBeam, useMicrophone } from "voice-glow"
+import { medir } from "@/lib/medir"
 
 const WEBCHAT_ID = "G29K7UM4E7"
 const SCRIPT_SRC = `https://go.botmaker.com/rest/webchat/p/${WEBCHAT_ID}/init.js`
@@ -64,6 +65,9 @@ type Movimiento = {
   medio: string
   tipo: string
 }
+/** De dónde salió el mensaje que mandó la persona. */
+type Via = "texto" | "dictado" | "sugerencia"
+
 type Mensaje = {
   quien: Quien
   texto: string
@@ -332,9 +336,17 @@ export function AsistenteProvider({ children }: { children: ReactNode }) {
   const [rendido, setRendido] = useState(false)
   const alarma = useRef<number | null>(null)
   const abierto = useRef(false)
+  /**
+   * Cuándo se mandó el último mensaje y cuántos había en el hilo, para medir
+   * cuánto tarda la respuesta. Hacen falta los dos: sin contar los mensajes,
+   * una respuesta vieja que ya estaba ahí se mide como si fuera la nueva.
+   */
+  const pedido = useRef<{ desde: number; habia: number } | null>(null)
+  const cuantos = useRef(0)
 
   const refrescar = useCallback(() => {
     const leidos = leerConversacion()
+    cuantos.current = leidos.length
     setMensajes((previos) => (leidos.length === previos.length ? previos : leidos))
     if (!leidos.length) return
     setPendiente((p) => (p && leidos.some((m) => m.quien === "yo" && m.texto === p) ? null : p))
@@ -342,6 +354,13 @@ export function AsistenteProvider({ children }: { children: ReactNode }) {
       setEsperando(false)
       setDemorado(false)
       if (alarma.current) window.clearTimeout(alarma.current)
+      // El mío y el suyo: hasta que no estén los dos, no hubo respuesta.
+      if (pedido.current && leidos.length > pedido.current.habia + 1) {
+        medir("web_chat_reply_received", {
+          waited_ms: Math.round(performance.now() - pedido.current.desde),
+        })
+        pedido.current = null
+      }
     }
   }, [])
 
@@ -368,7 +387,10 @@ export function AsistenteProvider({ children }: { children: ReactNode }) {
     }, 600)
 
     const limite = window.setTimeout(() => {
-      if (typeof window.bmMaximize !== "function") setRendido(true)
+      if (typeof window.bmMaximize !== "function") {
+        setRendido(true)
+        medir("web_chat_engine_failed")
+      }
     }, ESPERA_MOTOR)
 
     return () => {
@@ -383,6 +405,7 @@ export function AsistenteProvider({ children }: { children: ReactNode }) {
     const limpio = frase.trim()
     if (!limpio || !window.bmSendMessage) return
     window.bmSendMessage(limpio)
+    pedido.current = { desde: performance.now(), habia: cuantos.current }
     setPendiente(limpio)
     setEsperando(true)
     setDemorado(false)
@@ -396,6 +419,7 @@ export function AsistenteProvider({ children }: { children: ReactNode }) {
   const reiniciar = useCallback(() => {
     if (!window.bmSendMessage) return
     window.bmSendMessage(BORRON)
+    medir("web_chat_restarted")
     setPendiente(null)
     setEsperando(false)
     setDemorado(false)
@@ -481,6 +505,7 @@ function TarjetaMovimiento({ m, nota }: { m: Movimiento; nota?: string }) {
     marco.style.setProperty("--y", `${y}px`)
     marco.style.setProperty("--lejos", `${Math.ceil(lejos * 2.1)}px`)
     setFase("yendo")
+    medir("web_chat_movement_confirmed")
     window.setTimeout(() => setFase("despues"), OLA)
   }
 
@@ -542,6 +567,7 @@ function TarjetaMovimiento({ m, nota }: { m: Movimiento; nota?: string }) {
               <div className="mt-1 text-[12.5px] text-[#9FA196]">Así queda en tu app</div>
               <a
                 href="#descargar"
+                onClick={() => medir("web_chat_download_clicked")}
                 className="mt-4 inline-block rounded-full bg-[#CEFD55] px-4 py-1.5 text-[12.5px] font-semibold text-[#14150F]"
               >
                 Bajar Finy
@@ -653,13 +679,15 @@ function Campo({
 }: {
   listo: boolean
   rendido: boolean
-  onEnviar: (frase: string) => void
+  onEnviar: (frase: string, via: Via) => void
 }) {
   const [texto, setTexto] = useState("")
   const [enfocado, setEnfocado] = useState(false)
   const [montado, setMontado] = useState(false)
   const { dictando, soportado, arrancar, parar } = useDictado(setTexto)
   const mic = useMicrophone()
+  /** Si este mensaje se dictó, para saber cuánta gente usa la voz. */
+  const dicto = useRef(false)
 
   useEffect(() => setMontado(true), [])
 
@@ -673,6 +701,8 @@ function Campo({
     }
     arrancar()
     mic.start()
+    dicto.current = true
+    medir("web_chat_dictation_started")
   }
 
   const adentro = (
@@ -683,7 +713,8 @@ function Campo({
           parar()
           mic.stop()
         }
-        onEnviar(texto)
+        onEnviar(texto, dicto.current ? "dictado" : "texto")
+        dicto.current = false
         setTexto("")
       }}
       className="flex items-center gap-2 border-t border-[#24261D] bg-[#0E0F0C] px-4 py-3"
@@ -808,7 +839,13 @@ function useDictado(escribir: (texto: string) => void) {
 }
 
 /** El chat en sí. Lo usan la sección y la burbuja flotante. */
-export function PanelChat({ onCerrar }: { onCerrar?: () => void }) {
+export function PanelChat({
+  onCerrar,
+  origen = "seccion",
+}: {
+  onCerrar?: () => void
+  origen?: "seccion" | "burbuja"
+}) {
   const { mensajes: todos, pendiente, esperando, demorado, listo, rendido, mandar, reiniciar } = useAsistente()
   const hilo = useRef<HTMLDivElement>(null)
   const [abriLoViejo, setAbriLoViejo] = useState(false)
@@ -861,7 +898,16 @@ export function PanelChat({ onCerrar }: { onCerrar?: () => void }) {
     return () => caja.removeEventListener("scroll", alMover)
   }, [])
 
-  const enviar = (f: string) => {
+  const enviar = (f: string, via: Via = "texto") => {
+    const limpio = f.trim()
+    if (limpio) {
+      medir("web_chat_message_sent", {
+        source: origen,
+        via,
+        length: limpio.length,
+        ...(via === "sugerencia" ? { phrase: limpio } : {}),
+      })
+    }
     mandar(f)
     bajar()
   }
@@ -908,8 +954,18 @@ export function PanelChat({ onCerrar }: { onCerrar?: () => void }) {
             <p className="mb-1 text-[14px] text-[#9FA196]">
               Dime un gasto como se lo dirías a alguien y te muestro cómo lo carga Finy.
             </p>
-            <Sugerencias rotulo="Prueba con" frases={PRUEBAS} onElegir={enviar} activo={listo} />
-            <Sugerencias rotulo="O pregúntame" frases={PREGUNTAS} onElegir={enviar} activo={listo} />
+            <Sugerencias
+              rotulo="Prueba con"
+              frases={PRUEBAS}
+              onElegir={(f) => enviar(f, "sugerencia")}
+              activo={listo}
+            />
+            <Sugerencias
+              rotulo="O pregúntame"
+              frases={PREGUNTAS}
+              onElegir={(f) => enviar(f, "sugerencia")}
+              activo={listo}
+            />
           </>
         )}
 
@@ -1010,17 +1066,30 @@ export function ChatFiny() {
 export function BurbujaFiny() {
   const [abierta, setAbierta] = useState(false)
   const [tapada, setTapada] = useState(false)
+  const vista = useRef(false)
 
   useEffect(() => {
     const seccion = document.getElementById("asistente")
     if (!seccion) return
     const ojo = new IntersectionObserver(
-      ([e]) => setTapada(e.isIntersecting),
+      ([e]) => {
+        setTapada(e.isIntersecting)
+        // El chat de la sección no se abre: se ve. Esto es su denominador.
+        if (e.isIntersecting && !vista.current) {
+          vista.current = true
+          medir("web_chat_seen", { source: "seccion" })
+        }
+      },
       { threshold: 0.12 },
     )
     ojo.observe(seccion)
     return () => ojo.disconnect()
   }, [])
+
+  const mostrar = (v: boolean) => {
+    setAbierta(v)
+    medir(v ? "web_chat_opened" : "web_chat_closed", { source: "burbuja" })
+  }
 
   if (tapada) return null
 
@@ -1036,14 +1105,14 @@ export function BurbujaFiny() {
             style={{ transformOrigin: "bottom right" }}
             className="fixed bottom-24 right-5 z-[60] h-[min(560px,calc(100dvh-8rem))] w-[min(380px,calc(100vw-2.5rem))] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/10"
           >
-            <PanelChat onCerrar={() => setAbierta(false)} />
+            <PanelChat origen="burbuja" onCerrar={() => mostrar(false)} />
           </motion.div>
         )}
       </AnimatePresence>
 
       <button
         type="button"
-        onClick={() => setAbierta((v) => !v)}
+        onClick={() => mostrar(!abierta)}
         aria-label={abierta ? "Cerrar el asistente de Finy" : "Abrir el asistente de Finy"}
         className="fixed bottom-5 right-5 z-[60] grid h-[56px] w-[56px] place-items-center rounded-full bg-[#CEFD55] text-[#14150F] shadow-xl transition-transform hover:scale-105 active:scale-95"
       >

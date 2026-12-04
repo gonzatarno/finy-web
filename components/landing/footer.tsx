@@ -7,13 +7,13 @@ import { useT } from "@/hooks/use-t"
 
 const COPY = {
   es: {
-    tagline: "La app de finanzas personales con IA. Anota gastos por audio, foto o chat — todo desde tu teléfono.",
+    tagline: "La app de finanzas personales con IA. Subes tus resúmenes bancarios una vez por mes y Finy cierra tu mes por ti.",
     productH: "Producto",
     productLinks: [
       { href: "#como-funciona", label: "Cómo funciona" },
-      { href: "#ventajas",      label: "Ventajas" },
+      { href: "#copiloto",      label: "Copiloto" },
       { href: "#precios",       label: "Precios" },
-      { href: "#faq",           label: "FAQ" },
+      { href: "#faq",           label: "Preguntas" },
       { href: "#contacto",      label: "Contacto" },
     ],
     resourcesH: "Recursos",
@@ -38,11 +38,11 @@ const COPY = {
     madeWith: "Hecho con 💚",
   },
   en: {
-    tagline: "The AI-powered personal finance app. Log expenses by voice, photo or chat — all from your phone.",
+    tagline: "The AI-powered personal finance app. Upload your bank statements once a month and Finy closes your month for you.",
     productH: "Product",
     productLinks: [
       { href: "#como-funciona", label: "How it works" },
-      { href: "#ventajas",      label: "Why Finy" },
+      { href: "#copiloto",      label: "Copilot" },
       { href: "#precios",       label: "Pricing" },
       { href: "#faq",           label: "FAQ" },
       { href: "#contacto",      label: "Contact" },

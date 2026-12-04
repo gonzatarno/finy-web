@@ -11,13 +11,14 @@ import { CTAFinal } from "@/components/landing/cta-final"
 import { Footer } from "@/components/landing/footer"
 import { StickyDownloadBar } from "@/components/landing/sticky-download-bar"
 import { HomeFaqSchema } from "@/components/structured-data"
+import { Movimiento } from "@/components/landing/nativa"
 
 export default function HomePage() {
   return (
-    <>
+    <Movimiento>
       <HomeFaqSchema />
       <Nav />
-      <main className="bg-white">
+      <main className="bg-white sys-dark:bg-[#0A0B07]">
         <Hero />
         <StickyFeatures />
         <AsesorMensual />
@@ -30,6 +31,6 @@ export default function HomePage() {
       </main>
       <Footer />
       <StickyDownloadBar />
-    </>
+    </Movimiento>
   )
 }

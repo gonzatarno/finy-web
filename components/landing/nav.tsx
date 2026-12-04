@@ -14,9 +14,9 @@ const COPY = {
   es: {
     links: [
       { href: "#como-funciona", label: "Cómo funciona" },
-      { href: "#ventajas",      label: "Ventajas" },
+      { href: "#copiloto",      label: "Copiloto" },
       { href: "#precios",       label: "Precios" },
-      { href: "#faq",           label: "FAQ" },
+      { href: "#faq",           label: "Preguntas" },
       { href: "#contacto",      label: "Contacto" },
     ],
     download: "Descargar app",
@@ -27,7 +27,7 @@ const COPY = {
   en: {
     links: [
       { href: "#como-funciona", label: "How it works" },
-      { href: "#ventajas",      label: "Why Finy" },
+      { href: "#copiloto",      label: "Copilot" },
       { href: "#precios",       label: "Pricing" },
       { href: "#faq",           label: "FAQ" },
       { href: "#contacto",      label: "Contact" },
@@ -88,7 +88,7 @@ export function Nav() {
         className={cn(
           "fixed top-0 inset-x-0 z-40 transition-all duration-300",
           scrolled
-            ? "bg-white/85 backdrop-blur-md border-b border-zinc-200/70"
+            ? "bg-white/85 backdrop-blur-md border-b border-zinc-200/70 sys-dark:bg-[#0A0B07]/85 sys-dark:border-white/10"
             : "bg-transparent",
         )}
       >
@@ -100,8 +100,8 @@ export function Nav() {
               width={94}
               height={54}
               priority
-              className="h-7 w-auto transition-[filter] duration-300"
-              style={onDark ? { filter: "invert(1)" } : undefined}
+              // El logo es negro: sobre el hero, o con el sistema en oscuro, se invierte.
+              className={cn("h-7 w-auto transition-[filter] duration-300", onDark ? "invert" : "sys-dark:invert")}
             />
           </Link>
 
@@ -114,7 +114,7 @@ export function Nav() {
                   "px-3 py-2 text-[14px] font-medium rounded-lg transition-colors",
                   onDark
                     ? "text-white/70 hover:text-white hover:bg-white/10"
-                    : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100",
+                    : "text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 sys-dark:text-white/70 sys-dark:hover:text-white sys-dark:hover:bg-white/10",
                 )}
               >
                 {l.label}
@@ -130,7 +130,7 @@ export function Nav() {
               href="#descargar"
               className={cn(
                 "hidden md:inline-flex items-center px-4 py-2 rounded-full text-[14px] font-semibold transition-colors",
-                onDark ? "bg-white text-zinc-950 hover:bg-white/90" : "bg-zinc-900 text-white hover:bg-zinc-800",
+                onDark ? "bg-white text-zinc-950 hover:bg-white/90" : "bg-zinc-900 text-white hover:bg-zinc-800 sys-dark:bg-[#CEFD55] sys-dark:text-[#14150F] sys-dark:hover:bg-[#d8ff70]",
               )}
             >
               {t.download}
@@ -139,12 +139,12 @@ export function Nav() {
               onClick={() => setOpen(true)}
               className={cn(
                 "md:hidden p-2 -mr-2 rounded-lg transition-colors",
-                onDark ? "hover:bg-white/10 active:bg-white/20" : "hover:bg-zinc-100 active:bg-zinc-200",
+                onDark ? "hover:bg-white/10 active:bg-white/20" : "hover:bg-zinc-100 active:bg-zinc-200 sys-dark:hover:bg-white/10",
               )}
               aria-label={t.openMenu}
               aria-expanded={open}
             >
-              <Menu className={cn("h-6 w-6", onDark ? "text-white" : "text-zinc-900")} />
+              <Menu className={cn("h-6 w-6", onDark ? "text-white" : "text-zinc-900 sys-dark:text-white")} />
             </button>
           </div>
         </div>
@@ -174,13 +174,13 @@ export function Nav() {
                 />
                 {/* Panel */}
                 <motion.div
-                  className="absolute right-0 top-0 h-full w-[82%] max-w-sm bg-white shadow-2xl flex flex-col"
+                  className="absolute right-0 top-0 h-full w-[82%] max-w-sm bg-white sys-dark:bg-[#11130C] shadow-2xl flex flex-col"
                   initial={{ x: "100%" }}
                   animate={{ x: 0 }}
                   exit={{ x: "100%" }}
                   transition={{ type: "spring", stiffness: 320, damping: 32 }}
                 >
-                  <div className="h-16 flex items-center justify-between px-5 border-b border-zinc-100 flex-shrink-0">
+                  <div className="h-16 flex items-center justify-between px-5 border-b border-zinc-100 sys-dark:border-white/10 flex-shrink-0">
                     <Link
                       href="/"
                       onClick={() => setOpen(false)}
@@ -192,15 +192,15 @@ export function Nav() {
                         alt="Finy"
                         width={94}
                         height={54}
-                        className="h-6 w-auto"
+                        className="h-6 w-auto sys-dark:invert"
                       />
                     </Link>
                     <button
                       onClick={() => setOpen(false)}
-                      className="w-9 h-9 -mr-1 rounded-full bg-zinc-100 hover:bg-zinc-200 active:bg-zinc-300 flex items-center justify-center transition-colors"
+                      className="w-9 h-9 -mr-1 rounded-full bg-zinc-100 hover:bg-zinc-200 active:bg-zinc-300 sys-dark:bg-white/10 sys-dark:hover:bg-white/15 flex items-center justify-center transition-colors"
                       aria-label={t.closeMenu}
                     >
-                      <X className="h-5 w-5 text-zinc-900" />
+                      <X className="h-5 w-5 text-zinc-900 sys-dark:text-white" />
                     </button>
                   </div>
 
@@ -215,7 +215,7 @@ export function Nav() {
                         <Link
                           href={l.href}
                           onClick={() => setOpen(false)}
-                          className="block py-3.5 text-[17px] font-semibold text-zinc-900 border-b border-zinc-100"
+                          className="block py-3.5 text-[17px] font-semibold text-zinc-900 border-b border-zinc-100 sys-dark:text-white sys-dark:border-white/10"
                         >
                           {l.label}
                         </Link>
@@ -223,14 +223,14 @@ export function Nav() {
                     ))}
                   </nav>
 
-                  <div className="px-5 pt-4 pb-[max(env(safe-area-inset-bottom),20px)] border-t border-zinc-100 flex-shrink-0 space-y-3">
+                  <div className="px-5 pt-4 pb-[max(env(safe-area-inset-bottom),20px)] border-t border-zinc-100 sys-dark:border-white/10 flex-shrink-0 space-y-3">
                     <div className="flex justify-start">
                       <LanguageSelector />
                     </div>
                     <Link
                       href="#descargar"
                       onClick={() => setOpen(false)}
-                      className="flex items-center justify-center px-5 py-3.5 rounded-full bg-zinc-900 text-white text-[15px] font-semibold active:scale-[0.98] transition-transform"
+                      className="flex items-center justify-center px-5 py-3.5 rounded-full bg-zinc-900 text-white sys-dark:bg-[#CEFD55] sys-dark:text-[#14150F] text-[15px] font-semibold active:scale-[0.98] transition-transform"
                     >
                       {t.download}
                     </Link>

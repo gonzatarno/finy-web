@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { motion } from "framer-motion"
+import { AnimatePresence, motion } from "framer-motion"
 import { Check, Sparkles } from "lucide-react"
 import Link from "next/link"
 import { useT } from "@/hooks/use-t"
@@ -44,19 +44,19 @@ const COPY = {
       {
         name: "Gratis",
         tagline: "Para empezar a controlar tus gastos.",
-        features: ["100 transacciones por mes","10 consultas a la IA","2 escaneos de foto / PDF","1 espacio personal","Con publicidad"],
+        features: ["100 transacciones por mes","10 consultas a la IA","2 fotos o resúmenes bancarios","1 espacio personal","Con publicidad"],
         cta: "Empezar gratis",
       },
       {
         name: "Plus",
         tagline: "Para quien lo usa todos los días.",
-        features: ["500 transacciones por mes","75 consultas a la IA","30 escaneos de foto / PDF","3 espacios compartidos","Sin publicidad"],
+        features: ["500 transacciones por mes","75 consultas a la IA","30 fotos o resúmenes bancarios","3 espacios compartidos","Sin publicidad"],
         cta: "Probar Plus",
       },
       {
         name: "Pro",
         tagline: "El plan completo. Todo desbloqueado.",
-        features: ["1.000 transacciones por mes","200 consultas a la IA","100 escaneos de foto / PDF","10 espacios compartidos","Reportes avanzados","Sin publicidad"],
+        features: ["1.000 transacciones por mes","200 consultas a la IA","100 fotos o resúmenes bancarios","10 espacios compartidos","Reportes avanzados","Sin publicidad"],
         cta: "Probar Pro 14 días",
       },
     ],
@@ -85,19 +85,19 @@ const COPY = {
       {
         name: "Free",
         tagline: "To start tracking your expenses.",
-        features: ["100 transactions per month","10 AI queries","2 photo / PDF scans","1 personal space","With ads"],
+        features: ["100 transactions per month","10 AI queries","2 photos or bank statements","1 personal space","With ads"],
         cta: "Start free",
       },
       {
         name: "Plus",
         tagline: "For everyday users.",
-        features: ["500 transactions per month","75 AI queries","30 photo / PDF scans","3 shared spaces","No ads"],
+        features: ["500 transactions per month","75 AI queries","30 photos or bank statements","3 shared spaces","No ads"],
         cta: "Try Plus",
       },
       {
         name: "Pro",
         tagline: "The full plan. Everything unlocked.",
-        features: ["1,000 transactions per month","200 AI queries","100 photo / PDF scans","10 shared spaces","Advanced reports","No ads"],
+        features: ["1,000 transactions per month","200 AI queries","100 photos or bank statements","10 shared spaces","Advanced reports","No ads"],
         cta: "Try Pro 14 days",
       },
     ],
@@ -122,8 +122,8 @@ export function Pricing() {
   }
 
   return (
-    <section id="precios" className="relative bg-zinc-50 py-24 sm:py-32 px-5 sm:px-6 lg:px-8 overflow-hidden">
-      <div className="absolute inset-0 bg-grid opacity-50 pointer-events-none" aria-hidden />
+    <section id="precios" className="relative bg-zinc-50 sys-dark:bg-zinc-950 py-24 sm:py-32 px-5 sm:px-6 lg:px-8 overflow-hidden">
+      <div className="absolute inset-0 bg-grid sys-dark:bg-grid-dark opacity-50 pointer-events-none" aria-hidden />
       <div className="relative mx-auto max-w-6xl">
         {/* Header */}
         <div className="text-center mb-12">
@@ -132,7 +132,7 @@ export function Pricing() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-[12px] font-semibold tracking-[0.2em] uppercase text-zinc-500 mb-3"
+            className="text-[12px] font-semibold tracking-[0.2em] uppercase text-zinc-500 sys-dark:text-[#CEFD55] mb-3"
           >
             {t.eyebrow}
           </motion.p>
@@ -141,33 +141,33 @@ export function Pricing() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.05 }}
-            className="text-[36px] sm:text-[56px] lg:text-[68px] font-extrabold tracking-tight text-zinc-950 leading-[0.98] max-w-3xl mx-auto"
+            className="text-[36px] sm:text-[56px] lg:text-[68px] font-extrabold tracking-tight text-zinc-950 sys-dark:text-white leading-[0.98] max-w-3xl mx-auto text-balance"
           >
             {t.titleA}{" "}
-            <span className="text-zinc-400">{t.titleB}</span>
+            <span className="text-zinc-400 sys-dark:text-zinc-500">{t.titleB}</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="mt-5 text-[16px] text-zinc-600 max-w-xl mx-auto"
+            className="mt-5 text-[16px] text-zinc-600 sys-dark:text-zinc-400 max-w-xl mx-auto"
           >
             {t.intro}
           </motion.p>
 
           {/* Toggle */}
-          <div className="mt-10 inline-flex items-center bg-white ring-1 ring-zinc-200 rounded-full p-1 shadow-sm">
+          <div className="mt-10 inline-flex items-center bg-white ring-1 ring-zinc-200 sys-dark:bg-white/[0.04] sys-dark:ring-white/10 rounded-full p-1 shadow-sm">
             <button
               onClick={() => setPeriod("monthly")}
               className={`relative px-5 py-2 rounded-full text-[13px] font-semibold transition-colors ${
-                period === "monthly" ? "text-zinc-900" : "text-zinc-500"
+                period === "monthly" ? "text-zinc-900 sys-dark:text-white" : "text-zinc-500"
               }`}
             >
               {period === "monthly" && (
                 <motion.span
                   layoutId="period-pill"
-                  className="absolute inset-0 bg-zinc-100 rounded-full"
+                  className="absolute inset-0 bg-zinc-100 sys-dark:bg-white/10 rounded-full"
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
               )}
@@ -176,13 +176,13 @@ export function Pricing() {
             <button
               onClick={() => setPeriod("yearly")}
               className={`relative px-5 py-2 rounded-full text-[13px] font-semibold transition-colors flex items-center gap-1.5 ${
-                period === "yearly" ? "text-zinc-900" : "text-zinc-500"
+                period === "yearly" ? "text-zinc-900 sys-dark:text-white" : "text-zinc-500"
               }`}
             >
               {period === "yearly" && (
                 <motion.span
                   layoutId="period-pill"
-                  className="absolute inset-0 bg-zinc-100 rounded-full"
+                  className="absolute inset-0 bg-zinc-100 sys-dark:bg-white/10 rounded-full"
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
               )}
@@ -210,7 +210,7 @@ export function Pricing() {
                 className={`relative rounded-3xl p-7 sm:p-8 ${
                   plan.highlight
                     ? "bg-zinc-950 text-white ring-2 ring-[#CEFD55] shadow-2xl shadow-zinc-900/20 lg:scale-[1.03]"
-                    : "bg-white ring-1 ring-zinc-200"
+                    : "bg-white ring-1 ring-zinc-200 sys-dark:bg-[#11130C] sys-dark:ring-white/10"
                 }`}
               >
                 {plan.highlight && (
@@ -222,7 +222,7 @@ export function Pricing() {
 
                 <h3
                   className={`text-[22px] font-bold tracking-tight ${
-                    plan.highlight ? "text-white" : "text-zinc-900"
+                    plan.highlight ? "text-white" : "text-zinc-900 sys-dark:text-white"
                   }`}
                 >
                   {plan.name}
@@ -237,13 +237,25 @@ export function Pricing() {
 
                 <div className="mt-6 flex items-baseline gap-1.5">
                   {isFree ? (
-                    <span className={`text-[44px] font-extrabold tracking-tight ${plan.highlight ? "text-white" : "text-zinc-950"}`}>
+                    <span className={`text-[44px] font-extrabold tracking-tight ${plan.highlight ? "text-white" : "text-zinc-950 sys-dark:text-white"}`}>
                       $0
                     </span>
                   ) : (
                     <>
-                      <span className={`text-[44px] font-extrabold tracking-tight ${plan.highlight ? "text-white" : "text-zinc-950"}`}>
-                        ${price.toFixed(2)}
+                      {/* Al pasar de mensual a anual el precio se desliza en vez de saltar */}
+                      <span className={`relative inline-block overflow-hidden text-[44px] font-extrabold tracking-tight tabular-nums ${plan.highlight ? "text-white" : "text-zinc-950 sys-dark:text-white"}`}>
+                        <AnimatePresence mode="popLayout" initial={false}>
+                          <motion.span
+                            key={period}
+                            className="inline-block"
+                            initial={{ y: "70%", opacity: 0 }}
+                            animate={{ y: 0, opacity: 1 }}
+                            exit={{ y: "-70%", opacity: 0 }}
+                            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                          >
+                            ${price.toFixed(2)}
+                          </motion.span>
+                        </AnimatePresence>
                       </span>
                       <span className={`text-[14px] font-medium ${plan.highlight ? "text-zinc-400" : "text-zinc-500"}`}>
                         {t.perMonth}
@@ -252,7 +264,7 @@ export function Pricing() {
                   )}
                 </div>
                 {annual && (
-                  <p className={`mt-1 text-[12px] font-semibold ${plan.highlight ? "text-[#CEFD55]" : "text-zinc-900"}`}>
+                  <p className={`mt-1 text-[12px] font-semibold ${plan.highlight ? "text-[#CEFD55]" : "text-zinc-900 sys-dark:text-zinc-200"}`}>
                     ${plan.yearlyPrice.toFixed(2)} {t.perYear}{" "}
                     <span className={`font-medium ${plan.highlight ? "text-zinc-400" : "text-zinc-500"}`}>
                       · {t.saveText(yearlyDiscount(plan))}
@@ -261,8 +273,8 @@ export function Pricing() {
                 )}
                 {!annual && !isFree && (
                   <p className={`mt-1 text-[12px] ${plan.highlight ? "text-zinc-400" : "text-zinc-500"}`}>
-                    {t.orYear} <span className={`font-semibold ${plan.highlight ? "text-white" : "text-zinc-900"}`}>${plan.yearlyPrice} {t.perYear}</span>{" "}
-                    <span className={`font-semibold ${plan.highlight ? "text-[#CEFD55]" : "text-zinc-700"}`}>({t.saveText(yearlyDiscount(plan))})</span>
+                    {t.orYear} <span className={`font-semibold ${plan.highlight ? "text-white" : "text-zinc-900 sys-dark:text-zinc-200"}`}>${plan.yearlyPrice} {t.perYear}</span>{" "}
+                    <span className={`font-semibold ${plan.highlight ? "text-[#CEFD55]" : "text-zinc-700 sys-dark:text-zinc-300"}`}>({t.saveText(yearlyDiscount(plan))})</span>
                   </p>
                 )}
 
@@ -287,7 +299,7 @@ export function Pricing() {
                   className={`mt-7 inline-flex w-full items-center justify-center rounded-2xl py-3.5 text-[14px] font-bold transition-all ${
                     plan.highlight
                       ? "bg-[#CEFD55] text-black hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-[#CEFD55]/30"
-                      : "bg-zinc-100 text-zinc-900 hover:bg-zinc-200"
+                      : "bg-zinc-100 text-zinc-900 hover:bg-zinc-200 sys-dark:bg-white/[0.07] sys-dark:text-white sys-dark:hover:bg-white/[0.12]"
                   }`}
                 >
                   {plan.cta}
@@ -298,7 +310,7 @@ export function Pricing() {
                     <li
                       key={f}
                       className={`flex items-start gap-2.5 text-[13px] ${
-                        plan.highlight ? "text-zinc-300" : "text-zinc-700"
+                        plan.highlight ? "text-zinc-300" : "text-zinc-700 sys-dark:text-zinc-300"
                       }`}
                     >
                       <Check
@@ -318,7 +330,7 @@ export function Pricing() {
         {/* Bottom note */}
         <p className="mt-10 text-center text-[13px] text-zinc-500">
           {t.trialNote}{" "}
-          <span className="font-semibold text-zinc-900">{t.trialBold}</span> {t.trialNote2}
+          <span className="font-semibold text-zinc-900 sys-dark:text-white">{t.trialBold}</span> {t.trialNote2}
         </p>
       </div>
     </section>

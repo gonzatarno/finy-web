@@ -85,11 +85,9 @@ export function Device({
   return (
     <div ref={wrapRef} className={`relative mx-auto w-full max-w-[330px] ${className}`}>
       {/*
-        Acá iba un resplandor hecho con la propia captura desenfocada. La idea
-        era que la pantalla se viera encendida, pero como la UI de Finy es
-        clara, el desenfoque daba un halo blanco alrededor del equipo que se
-        leía como un error de recorte. El volumen ya lo dan el canto metálico,
-        el especular y las sombras.
+        Sin resplandor hecho con la captura desenfocada: con la app vieja, que
+        era clara, daba un halo blanco que se leía como un error de recorte. El
+        volumen ya lo dan el canto metálico, el especular y las sombras.
       */}
 
       <motion.div style={{ perspective: 1500 }} className="relative">
@@ -137,8 +135,7 @@ export function Device({
                   </motion.div>
                 </AnimatePresence>
 
-                {/* Dynamic island */}
-                <div className="pointer-events-none absolute left-1/2 top-[9px] z-20 h-[26px] w-[98px] -translate-x-1/2 rounded-full bg-black" />
+                {/* Sin isla dibujada: las capturas de la app nativa ya traen la suya. */}
 
                 {/* Especular: la banda de luz que cruza el vidrio */}
                 <motion.div
